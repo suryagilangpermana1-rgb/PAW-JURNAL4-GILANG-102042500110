@@ -58,7 +58,15 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
+<<<<<<< HEAD
                 (defined('Pdo\Mysql::ATTR_SSL_CA') ? \Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+=======
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA')
+    ? (str_starts_with(env('MYSQL_ATTR_SSL_CA'), '/')
+        ? env('MYSQL_ATTR_SSL_CA')
+        : base_path(env('MYSQL_ATTR_SSL_CA')))
+    : null,
+>>>>>>> 881e40f (perubahan untuk deploy ke railway)
             ]) : [],
         ],
 
